@@ -26,6 +26,7 @@ android_library {
     ],
 
     static_libs: [
+        "//frameworks/libs/systemui:cosmicpageslib",
         "aconfig_settings_flags_lib",
         "androidx.legacy_legacy-support-v4",
         "androidx.legacy_legacy-support-v13",
