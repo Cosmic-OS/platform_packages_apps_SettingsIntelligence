@@ -15,10 +15,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
+import app.cosmic.core.Globe;
 import app.cosmic.glass.GlassKind;
 import app.cosmic.pages.CosmicPages;
 import app.cosmic.pages.Dresser;
 import app.cosmic.pages.PageBook;
+import app.cosmic.pages.PageHero;
 
 import com.android.settings.intelligence.search.SearchFragment;
 
@@ -32,6 +34,14 @@ public class SettingsIntelligenceApplication extends Application {
     }
 
     private static class SearchPage implements PageBook {
+        /** It is about everything, so it has the system's planet. */
+        private final Globe mPlanet = PageHero.Companion.planet(0xFFC4CAD8, 11);
+
+        @Override
+        public Globe planetOf(Activity activity, Fragment fragment) {
+            return mPlanet;
+        }
+
         @Override
         public boolean dress(Activity activity, Fragment fragment, View view, Dresser dresser) {
             if (!(fragment instanceof SearchFragment)) {
